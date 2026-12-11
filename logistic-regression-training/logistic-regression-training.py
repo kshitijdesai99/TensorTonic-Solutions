@@ -16,19 +16,19 @@ def train_logistic_regression(X: np.ndarray, y: np.ndarray, lr: float = 0.1, ste
     #3. Calculate gradients of loss with respect to weights and bias
     #4. Update weights and bias using gradient descent
     #5. Repeat for steps iteration
-    w = np.zeros(X.shape[1])
     b = 0.0
-    N = X.shape[0]
+    N, D = X.shape
+    w = np.zeros(D)
     
-    for step in range(steps):
-        z = X@w + b
-        p = _sigmoid(z)
+    for _ in range(steps):
+        logits = X @ w + b
+        preds = _sigmoid(logits)
         
-        dw =(X.T@(p-y))/N
-        db = np.mean(p-y)
+        grad_w = X.T @ (preds-y) / N
+        grad_b = np.mean(preds-y)
 
-        w = w - lr*dw
-        b = b - lr*db
+        w -= lr * grad_w
+        b -= lr * grad_b
 
     return w,b
 
