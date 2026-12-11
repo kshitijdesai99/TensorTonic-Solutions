@@ -24,8 +24,8 @@ def pad_sequences(seqs: list, pad_value: int = 0, max_len: int | None = None) ->
     output = np.full((N,L),pad_value)
 
     for index, seq in enumerate(seqs):
-        truncation_index = min(L,len(seq))
-        output[index, :truncation_index] = seq[:truncation_index]
+        copy_len = min(L,len(seq))
+        output[index, :copy_len] = seq[:copy_len]
 
     return output
     
