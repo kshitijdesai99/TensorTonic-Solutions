@@ -35,20 +35,24 @@ def positional_encoding(seq_len: int, d_model: int, base: float = 10000.0) -> np
     # 1. Create the arrays
     positions = np.arange(0, seq_len, 1)
     dimensions = np.arange(0, d_model, 1)
-    i = dimensions // 2
+
+    i = dimensions // 2 # i -> pair indices
 
     # 2. Calculate the denominator
     denominator = base ** (2 * i / d_model)
 
     # 3. Calculate the angle matrix
+    # positions:   (seq_len, 1)
+    # denominator: (1, d_model) implicitly
+    # Broadcasting produces (seq_len, d_model)
     positions = positions.reshape(-1, 1)
     angles = positions/denominator
 
-    #4. Apply sine and cosine
+    #4. Initialize the output matrix
     output = np.zeros((seq_len, d_model))
 
-    # select all rows and even colums - ::2
-    output[:, ::2] = np.sin(angles[:, 0::2])
+    #5. Apply sine and cosine
+    output[:, ::2] = np.sin(angles[:, 0::2]) # select all rows and even colums - ::2
     output[:, 1::2] = np.cos(angles[:, 1::2]) 
 
     return output
