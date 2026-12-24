@@ -19,4 +19,4 @@ def gradient_accumulation(w_init: torch.Tensor, micro_batches: list, lr: float, 
 
             w.grad = None
 
-    return w, mean_grad
+    return w.detach(), mean_grad
